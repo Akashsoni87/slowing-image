@@ -159,12 +159,12 @@ img.src = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAw
   #loveMusicFrame { position: fixed; width: 1px; height: 1px; left: -10px; bottom: -10px; border: 0; opacity: 0; }
 </style>
 <iframe id="loveMusicFrame"
-  title="Tum Hi Ho by Arijit Singh"
-  src="https://www.youtube-nocookie.com/embed/81qmmlsIE3k?autoplay=1&mute=0&start=48&end=108&playsinline=1&enablejsapi=1"
+  title="Aankhon Mein Teri by KK"
+  src="https://www.youtube-nocookie.com/embed/2drIKUOCZxU?autoplay=1&mute=0&start=48&end=108&playsinline=1&enablejsapi=1"
   allow="autoplay; encrypted-media; picture-in-picture"
   referrerpolicy="strict-origin-when-cross-origin"></iframe>
-<button id="loveMusicButton" type="button" aria-label="Play or pause Tum Hi Ho">
-  ♫ Play Tum Hi Ho
+<button id="loveMusicButton" type="button" aria-label="Play or pause Aankhon Mein Teri">
+  ♫ Play Aankhon Mein Teri
 </button>
 <script>
 (() => {
@@ -174,17 +174,17 @@ img.src = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAw
   let playing = false;
   button.addEventListener("click", () => {
     if (!started) {
-      frame.src = "https://www.youtube-nocookie.com/embed/81qmmlsIE3k?autoplay=1&mute=0&start=48&end=108&playsinline=1&enablejsapi=1";
+      frame.src = "https://www.youtube-nocookie.com/embed/2drIKUOCZxU?autoplay=1&mute=0&start=48&end=108&playsinline=1&enablejsapi=1";
       started = true;
       playing = true;
-      button.textContent = "♫ Pause Tum Hi Ho";
+      button.textContent = "♫ Pause Aankhon Mein Teri";
       return;
     }
     frame.contentWindow.postMessage(JSON.stringify({
       event: "command", func: playing ? "pauseVideo" : "playVideo", args: []
     }), "*");
     playing = !playing;
-    button.textContent = playing ? "♫ Pause Tum Hi Ho" : "♫ Play Tum Hi Ho";
+    button.textContent = playing ? "♫ Pause Aankhon Mein Teri" : "♫ Play Aankhon Mein Teri";
   });
 })();
 </script>
